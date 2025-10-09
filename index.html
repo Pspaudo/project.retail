@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Retail Store – Piero Spaudo</title>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene>
+      <a-plane 
+  material="
+    src: #grass-base;
+    repeat: 200 200;
+  "
+  rotation="-90 0 0"
+  width="500"
+  height="500"
+  position="0 0 0"
+>
+</a-plane>
+
+      <a-sky color="lightskyblue"></a-sky>
+      
+<a-mixin
+  id="wall"
+  color="lightsteelblue"
+>
+</a-mixin>
+
+<a-mixin
+  id="floor"
+  color="gainsboro"
+>
+</a-mixin>
+
+<a-mixin
+  id="roof"
+  color="dimgray"
+>
+</a-mixin>
+
+<a-mixin
+  id="frame"
+  color="sienna"
+>
+</a-mixin>
+
+<a-mixin
+  id="glass"
+  color="lightblue"
+  opacity="0.35"
+  material="transparent:true"
+>
+</a-mixin>
+
+<a-box
+  mixin="floor"
+  position="0 0 -14"
+  width="14"
+  depth="10"
+  height="0.1"
+>
+</a-box>
+
+
+<a-box
+  mixin="wall"
+  position="0 2 -19"
+  rotation="0 0 0"
+  width="14"
+  height="4"
+  depth="0.12"
+>
+</a-box>
+
+
+<a-box
+  mixin="wall"
+  position="-7 2 -14"
+  rotation="0 90 0"
+  width="10"
+  height="4"
+  depth="0.12"
+>
+</a-box>
+
+
+<a-box
+  mixin="wall"
+  position="7 2 -14"
+  rotation="0 90 0"
+  width="10"
+  height="4"
+  depth="0.12"
+>
+</a-box>
+
+
+<a-box
+  mixin="wall"
+  position="-5.5 2 -9"
+  rotation="0 0 0"
+  width="5"
+  height="4"
+  depth="0.12"
+>
+</a-box>
+
+<a-box
+  mixin="wall"
+  position="5.5 2 -9"
+  rotation="0 0 0"
+  width="5"
+  height="4"
+  depth="0.12"
+>
+</a-box>
+
+<a-box
+  mixin="wall"
+  position="0 3.7 -9"
+  rotation="0 0 0"
+  width="3.2"
+  height="0.6"
+  depth="0.12"
+>
+</a-box>
+
+
+<a-box
+  mixin="frame"
+  position="-1.6 1.5 -8.94"
+  width="0.12"
+  height="3"
+  depth="0.12"
+>
+</a-box>
+
+<a-box
+  mixin="frame"
+  position="1.6 1.5 -8.94"
+  width="0.12"
+  height="3"
+  depth="0.12"
+>
+</a-box>
+
+<a-box
+  mixin="frame"
+  position="0 3 -8.94"
+  width="3.2"
+  height="0.12"
+  depth="0.12"
+>
+</a-box>
+
+<a-plane
+  mixin="glass"
+  position="-3.5 1.6 -8.94"
+  rotation="0 0 0"
+  width="2"
+  height="2.6"
+>
+</a-plane>
+
+<a-plane
+  mixin="glass"
+  position="3.5 1.6 -8.94"
+  rotation="0 0 0"
+  width="2"
+  height="2.6"
+>
+</a-plane>
+
+<a-box
+  mixin="roof"
+  position="0 4.1 -14"
+  width="15"
+  depth="11"
+  height="0.25"
+>
+</a-box>
+
+<a-text
+  value="Piero Retail"
+  position="0 4.6 -12"
+  rotation="0 0 0"
+  color="black"
+  width="6"
+  align="center"
+>
+</a-text>
+
+<a-cylinder
+  color="saddlebrown"
+  position="-10 1 -14"
+  height="2"
+  radius="0.3"
+>
+</a-cylinder>
+
+<a-sphere
+  color="forestgreen"
+  position="-10 3 -14"
+  radius="1.2"
+>
+</a-sphere>
+
+<a-cylinder
+  color="saddlebrown"
+  position="10 1 -14"
+  height="2"
+  radius="0.3"
+>
+</a-cylinder>
+
+<a-sphere
+  color="forestgreen"
+  position="10 3 -14"
+  radius="1.2"
+>
+</a-sphere>
+
+<a-cylinder
+  color="saddlebrown"
+  position="-15 1 -19"
+  height="2"
+  radius="0.3"
+>
+</a-cylinder>
+
+<a-sphere
+  color="forestgreen"
+  position="-15 3 -19"
+  radius="1.2"
+>
+</a-sphere>
+
+<a-cylinder
+  color="saddlebrown"
+  position="15 1 -19"
+  height="2"
+  radius="0.3"
+>
+</a-cylinder>
+
+<a-sphere
+  color="forestgreen"
+  position="15 3 -19"
+  radius="1.2"
+>
+</a-sphere>
+
+
+<a-sphere
+  color="darkgreen"
+  position="-5 0.6 -8"
+  radius="0.7"
+>
+</a-sphere>
+
+<a-sphere
+  color="darkgreen"
+  position="-4.3 0.6 -8.2"
+  radius="0.6"
+>
+</a-sphere>
+
+<a-sphere
+  color="darkgreen"
+  position="5 0.6 -8"
+  radius="0.7"
+>
+</a-sphere>
+
+<a-sphere
+  color="darkgreen"
+  position="4.3 0.6 -8.2"
+  radius="0.6"
+>
+</a-sphere>
+
+<a-cylinder
+  color="saddlebrown"
+  position="-9 1 -5"
+  height="2"
+  radius="0.25"
+>
+</a-cylinder>
+
+<a-sphere
+  color="forestgreen"
+  position="-9 3 -5"
+  radius="1"
+>
+</a-sphere>
+
+
+<a-cylinder
+  color="saddlebrown"
+  position="9 1 -5"
+  height="2"
+  radius="0.25"
+>
+</a-cylinder>
+
+<a-sphere
+  color="forestgreen"
+  position="9 3 -5"
+  radius="1"
+>
+</a-sphere>
+
+
+    </a-scene>
+    <a-assets>
+  <!-- 🌿 Pasto -->
+  <img id="grass-base" 
+  src="assets/Grass_005_Normal (1).jpg">
+
+  <!-- 🌳 Tronco -->
+  <img id="bark-base" 
+  src="assets/Bark_06_basecolor (1).jpg">
+  <img id="bark-normal" 
+  src="assets/Bark_06_normal (1).jpg">
+
+  <!-- 🍃 Hojas (árboles y arbustos) -->
+  <img id="leaves-base" 
+  src="assets/Stylized_Leaves_002_basecolor (1).jpg">
+  <img id="leaves-normal" 
+  src="assets/Stylized_Leaves_002_normal (1).jpg">
+</a-assets>
+
+  </body>
+</html>
