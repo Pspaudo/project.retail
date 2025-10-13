@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -15,6 +16,10 @@
         <img id="leaves-normal" src="assets/Stylized_Leaves_002_normal (1).jpg">
         <img id="sky-texture" src="assets/sky.jpg">
 
+        <!-- ====== MODELOS (TELÉFONOS) ====== -->
+        <a-asset-item id="phone-model"      src="assets/Phone.glb"></a-asset-item>
+        <a-asset-item id="smartphone-model" src="assets/Smartphone.glb"></a-asset-item>
+        <a-asset-item id="redphone-model"   src="assets/Red%20Smartphone.glb"></a-asset-item>
       </a-assets>
 
       <!-- ====== PISO ====== -->
@@ -27,12 +32,7 @@
       </a-plane>
 
       <!-- ====== CIELO ====== -->
-      <a-sky
-  src="#sky-texture"
-  rotation="0 -90 0"
-  radius="500">
-</a-sky>
-
+      <a-sky src="#sky-texture" rotation="0 -90 0" radius="500"></a-sky>
 
       <!-- ====== MIXINS ====== -->
       <a-mixin id="wall" color="lightsteelblue"></a-mixin>
@@ -57,6 +57,10 @@
         material="src: #leaves-base; normalMap: #leaves-normal; repeat: 3 3;">
       </a-mixin>
 
+      <!-- Madera para mesas -->
+      <a-mixin id="woodTop" color="#b77b4a"></a-mixin>
+      <a-mixin id="woodLeg" color="#8b5a2b"></a-mixin>
+
       <!-- ====== LOCAL / STORE ====== -->
       <a-box color="gainsboro" position="0 0 -14" width="14" depth="10" height="0.1"></a-box>
       <a-box mixin="wall" position="-8.5 2 -9" width="8" height="4" depth="0.3"></a-box>
@@ -73,59 +77,134 @@
       <a-box mixin="wall" position="0 2 -19" width="26" height="4" depth="0.3"></a-box>
       <a-box mixin="roof" position="0 4.1 -14" width="26.6" height="0.2" depth="10.3"></a-box>
 
+      <!-- ====== LETRERO DEL STORE ====== -->
+<a-entity position="0 3.5 -8.5">
+  <!-- Título principal -->
+  <a-text
+    value="SMARTPHONE STORE"
+    color="#ffffff"
+    align="center"
+    width="8"
+    font="https://cdn.aframe.io/fonts/DejaVu-sdf.fnt"
+    position="0 0.3 0">
+  </a-text>
+
+  <!-- Subtítulo con tu nombre -->
+  <a-text
+    value="by Piero Spaudo"
+    color="#d0d0d0"
+    align="center"
+    width="4"
+    font="https://cdn.aframe.io/fonts/DejaVu-sdf.fnt"
+    position="0 -0.3 0">
+  </a-text>
+</a-entity>
+
+
+      <!-- ====== MESAS LATERALES (FONDO) ====== -->
+      <a-entity id="table-left" position="-6.5 0 -15">
+        <a-box mixin="woodTop" position="0 0.75 0" width="5" height="0.12" depth="1.2"></a-box>
+        <a-box mixin="woodLeg" position="-2.2 0.38 -0.45" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="2.2 0.38 -0.45" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="-2.2 0.38 0.45" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="2.2 0.38 0.45" width="0.12" height="0.76" depth="0.12"></a-box>
+      </a-entity>
+
+      <a-entity id="table-right" position="6.5 0 -15">
+        <a-box mixin="woodTop" position="0 0.75 0" width="5" height="0.12" depth="1.2"></a-box>
+        <a-box mixin="woodLeg" position="-2.2 0.38 -0.45" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="2.2 0.38 -0.45" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="-2.2 0.38 0.45" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="2.2 0.38 0.45" width="0.12" height="0.76" depth="0.12"></a-box>
+      </a-entity>
+
+      <!-- ====== MESAS FRONTALES (CERCA DE LA ENTRADA) ====== -->
+      <a-entity id="table-front-left" position="-6.5 0 -12">
+        <a-box mixin="woodTop" position="0 0.75 0" width="4.5" height="0.12" depth="1.1"></a-box>
+        <a-box mixin="woodLeg" position="-2.0 0.38 -0.42" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="2.0 0.38 -0.42" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="-2.0 0.38 0.42" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="2.0 0.38 0.42" width="0.12" height="0.76" depth="0.12"></a-box>
+      </a-entity>
+
+      <a-entity id="table-front-right" position="6.5 0 -12">
+        <a-box mixin="woodTop" position="0 0.75 0" width="4.5" height="0.12" depth="1.1"></a-box>
+        <a-box mixin="woodLeg" position="-2.0 0.38 -0.42" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="2.0 0.38 -0.42" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="-2.0 0.38 0.42" width="0.12" height="0.76" depth="0.12"></a-box>
+        <a-box mixin="woodLeg" position="2.0 0.38 0.42" width="0.12" height="0.76" depth="0.12"></a-box>
+      </a-entity>
+
+      <!-- ====== TELEFONOS SOBRE MESAS FRONTALES ====== -->
+      <!-- Mesa frontal izquierda -->
+      <a-entity position="-6.5 0.85 -12">
+        <!-- Fila 1 -->
+        <a-entity gltf-model="#smartphone-model" position="-1.0 0.10 0" rotation="0 20 0" scale="1 1 1"></a-entity>
+        <a-entity gltf-model="#phone-model"      position=" 0.0 0.10 0" rotation="0 0 0" scale="0.300 0.300 0.300"></a-entity>
+        <a-entity gltf-model="#redphone-model"   position=" 1.0 0.10 0" rotation="0 -20 0" scale="0.300 0.300 0.300"></a-entity>
+        <!-- Fila 2 -->
+        <a-entity gltf-model="#smartphone-model" position="-1.0 0.10 -0.30" rotation="0 15 0" scale="1 1 1"></a-entity>
+        <a-entity gltf-model="#phone-model"      position=" 0.0 0.10 -0.30" rotation="0 0 0" scale="0.300 0.300 0.300"></a-entity>
+        <a-entity gltf-model="#redphone-model"   position=" 1.0 0.10 -0.30" rotation="0 -15 0" scale="0.300 0.300 0.300"></a-entity>
+      </a-entity>
+
+      <!-- Mesa frontal derecha -->
+      <a-entity position="6.5 0.85 -12">
+        <!-- Fila 1 -->
+        <a-entity gltf-model="#smartphone-model" position="-1.0 0.10 0" rotation="0 25 0" scale="1 1 1"></a-entity>
+        <a-entity gltf-model="#phone-model"      position=" 0.0 0.10 0" rotation="0 0 0" scale="0.300 0.300 0.300"></a-entity>
+        <a-entity gltf-model="#redphone-model"   position=" 1.0 0.10 0" rotation="0 -25 0" scale="0.300 0.300 0.300"></a-entity>
+        <!-- Fila 2 -->
+        <a-entity gltf-model="#smartphone-model" position="-1.0 0.10 -0.30" rotation="0 18 0" scale="1 1 1"></a-entity>
+        <a-entity gltf-model="#phone-model"      position=" 0.0 0.10 -0.30" rotation="0 0 0" scale="0.300 0.300 0.300"></a-entity>
+        <a-entity gltf-model="#redphone-model"   position=" 1.0 0.10 -0.30" rotation="0 -18 0" scale="0.300 0.300 0.300"></a-entity>
+      </a-entity>
+      <!-- ====== TELEFONOS SOBRE MESAS DEL FONDO ====== -->
+
+<!-- Mesa trasera izquierda -->
+<a-entity position="-6.5 0.85 -15">
+  <!-- Fila 1 -->
+  <a-entity gltf-model="#smartphone-model" position="-1.0 0.10 0" rotation="0 20 0" scale="1 1 1"></a-entity>
+  <a-entity gltf-model="#phone-model"      position=" 0.0 0.10 0" rotation="0 0 0" scale="0.300 0.300 0.300"></a-entity>
+  <a-entity gltf-model="#redphone-model"   position=" 1.0 0.10 0" rotation="0 -20 0" scale="0.300 0.300 0.300"></a-entity>
+
+  <!-- Fila 2 -->
+  <a-entity gltf-model="#smartphone-model" position="-1.0 0.10 -0.30" rotation="0 15 0" scale="1 1 1"></a-entity>
+  <a-entity gltf-model="#phone-model"      position=" 0.0 0.10 -0.30" rotation="0 0 0" scale="0.300 0.300 0.300"></a-entity>
+  <a-entity gltf-model="#redphone-model"   position=" 1.0 0.10 -0.30" rotation="0 -15 0" scale="0.300 0.300 0.300"></a-entity>
+</a-entity>
+
+<!-- Mesa trasera derecha -->
+<a-entity position="6.5 0.85 -15">
+  <!-- Fila 1 -->
+  <a-entity gltf-model="#smartphone-model" position="-1.0 0.10 0" rotation="0 25 0" scale="1 1 1"></a-entity>
+  <a-entity gltf-model="#phone-model"      position=" 0.0 0.10 0" rotation="0 0 0" scale="0.300 0.300 0.300"></a-entity>
+  <a-entity gltf-model="#redphone-model"   position=" 1.0 0.10 0" rotation="0 -25 0" scale="0.300 0.300 0.300"></a-entity>
+
+  <!-- Fila 2 -->
+  <a-entity gltf-model="#smartphone-model" position="-1.0 0.10 -0.30" rotation="0 18 0" scale="1 1 1"></a-entity>
+  <a-entity gltf-model="#phone-model"      position=" 0.0 0.10 -0.30" rotation="0 0 0" scale="0.300 0.300 0.300"></a-entity>
+  <a-entity gltf-model="#redphone-model"   position=" 1.0 0.10 -0.30" rotation="0 -18 0" scale="0.300 0.300 0.300"></a-entity>
+</a-entity>
+
+
       <!-- ====== ÁRBOLES ====== -->
-      <a-entity position="-12 0 -6">
-        <a-entity mixin="treetrunk" position="0 1.5 0"></a-entity>
-        <a-entity mixin="leafball" position="0 3.2 0"></a-entity>
-      </a-entity>
-
-      <a-entity position="-8 0 -6">
-        <a-entity mixin="treetrunk" position="0 1.5 0"></a-entity>
-        <a-entity mixin="leafball" position="0 3.2 0"></a-entity>
-      </a-entity>
-
-      <a-entity position="-4 0 -6">
-        <a-entity mixin="treetrunk" position="0 1.5 0"></a-entity>
-        <a-entity mixin="leafball" position="0 3.2 0"></a-entity>
-      </a-entity>
-
-      <a-entity position="4 0 -6">
-        <a-entity mixin="treetrunk" position="0 1.5 0"></a-entity>
-        <a-entity mixin="leafball" position="0 3.2 0"></a-entity>
-      </a-entity>
-
-      <a-entity position="8 0 -6">
-        <a-entity mixin="treetrunk" position="0 1.5 0"></a-entity>
-        <a-entity mixin="leafball" position="0 3.2 0"></a-entity>
-      </a-entity>
-
-      <a-entity position="12 0 -6">
-        <a-entity mixin="treetrunk" position="0 1.5 0"></a-entity>
-        <a-entity mixin="leafball" position="0 3.2 0"></a-entity>
-      </a-entity>
+      <a-entity position="-12 0 -6"><a-entity mixin="treetrunk" position="0 1.5 0"></a-entity><a-entity mixin="leafball" position="0 3.2 0"></a-entity></a-entity>
+      <a-entity position="-8 0 -6"><a-entity mixin="treetrunk" position="0 1.5 0"></a-entity><a-entity mixin="leafball" position="0 3.2 0"></a-entity></a-entity>
+      <a-entity position="-4 0 -6"><a-entity mixin="treetrunk" position="0 1.5 0"></a-entity><a-entity mixin="leafball" position="0 3.2 0"></a-entity></a-entity>
+      <a-entity position="4 0 -6"><a-entity mixin="treetrunk" position="0 1.5 0"></a-entity><a-entity mixin="leafball" position="0 3.2 0"></a-entity></a-entity>
+      <a-entity position="8 0 -6"><a-entity mixin="treetrunk" position="0 1.5 0"></a-entity><a-entity mixin="leafball" position="0 3.2 0"></a-entity></a-entity>
+      <a-entity position="12 0 -6"><a-entity mixin="treetrunk" position="0 1.5 0"></a-entity><a-entity mixin="leafball" position="0 3.2 0"></a-entity></a-entity>
 
       <!-- ====== ARBUSTOS ====== -->
-      <!-- Lado izquierdo -->
-      <a-entity position="-6 0 -8">
-        <a-sphere mixin="bush" position="0 0.8 0"></a-sphere>
-        <a-sphere mixin="bush" position="0.5 0.8 0"></a-sphere>
-      </a-entity>
-
-      <a-entity position="-10 0 -8">
-        <a-sphere mixin="bush" position="0 0.8 0"></a-sphere>
-        <a-sphere mixin="bush" position="0.5 0.8 0"></a-sphere>
-      </a-entity>
-
-      <!-- Lado derecho -->
-      <a-entity position="6 0 -8">
-        <a-sphere mixin="bush" position="0 0.8 0"></a-sphere>
-        <a-sphere mixin="bush" position="-0.5 0.8 0"></a-sphere>
-      </a-entity>
-
-      <a-entity position="10 0 -8">
-        <a-sphere mixin="bush" position="0 0.8 0"></a-sphere>
-        <a-sphere mixin="bush" position="-0.5 0.8 0"></a-sphere>
-      </a-entity>
+      <a-entity position="-6 0 -8"><a-sphere mixin="bush" position="0 0.8 0"></a-sphere><a-sphere mixin="bush" position="0.5 0.8 0"></a-sphere></a-entity>
+      <a-entity position="-10 0 -8"><a-sphere mixin="bush" position="0 0.8 0"></a-sphere><a-sphere mixin="bush" position="0.5 0.8 0"></a-sphere></a-entity>
+      <a-entity position="6 0 -8"><a-sphere mixin="bush" position="0 0.8 0"></a-sphere><a-sphere mixin="bush" position="-0.5 0.8 0"></a-sphere></a-entity>
+      <a-entity position="10 0 -8"><a-sphere mixin="bush" position="0 0.8 0"></a-sphere><a-sphere mixin="bush" position="-0.5 0.8 0"></a-sphere></a-entity>
     </a-scene>
   </body>
 </html>
+
+
+No file chosenNo file chosen
+
